@@ -1,39 +1,40 @@
 import os
+from dotenv import load_dotenv
 from openai import OpenAI
 
-def explain_log(row):
+# Load .env
+load_dotenv()
 
-    api_key = os.getenv("OPENAI_API_KEY")
+# Get Grok API key
+api_key = os.getenv("XAI_API_KEY")
 
-    if not api_key:
-        return "AI is not configured. Please set OPENAI_API_KEY."
+if not api_key:
+    raise ValueError("XAI_API_KEY not found. Check your .env file.")
 
-    client = OpenAI(api_key=api_key)
+# Connect to Grok
+client = OpenAI(
+    api_key=api_key,
+    base_url="https://api.x.ai/v1"
+)
 
+
+def explain_log(log):
     prompt = f"""
-You are a security log analyst.
+You are a helpful log-analysis assistant.
 
-The application has already flagged this log.
-Do not decide whether it is anomalous.
+Analyze the following log and explain it in simple language.
 
-Timestamp: {row['timestamp']}
-IP Address: {row['ip_address']}
-Status: {row['status']}
-Message: {row['message']}
-Anomaly Score: {row['anomaly_score']}
-Detection Reason: {row['reason']}
+Log:
+{log}
 
-Explain in simple language:
-
-1. What happened?
-2. Likely root cause
-3. Recommended next step
-
-Do not invent information.
+Give:
+1. What happened
+2. Possible cause
+3. How to fix it
 """
 
     response = client.responses.create(
-        model="gpt-5",
+        model="grok-4.6",
         input=prompt
     )
 
