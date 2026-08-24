@@ -1,0 +1,13 @@
+timestamp,ip_address,status,message
+2026-08-20 09:14:02,192.168.1.14,200,GET /api/users - success
+2026-08-20 09:14:05,192.168.1.14,404,GET /api/orders/9981 - not found
+2026-08-20 09:15:10,10.0.0.55,500,POST /api/payment - internal server error
+2026-08-20 09:15:45,203.0.113.7,403,GET /admin - access denied
+2026-08-20 09:16:02,192.168.1.14,200,GET /api/users - success
+2026-08-20 09:16:03,203.0.113.7,401,GET /login - unauthorized
+2026-08-20 09:16:04,203.0.113.7,401,GET /login - unauthorized
+2026-08-20 09:16:05,203.0.113.7,401,GET /login - unauthorized
+2026-08-20 09:16:06,203.0.113.7,401,GET /login - unauthorized
+2026-08-20 09:16:07,203.0.113.7,401,GET /login - unauthorized
+2026-08-20 09:17:20,10.0.0.55,200,GET /api/health - success
+2026-08-20 09:18:30,10.0.0.55,200,GET /api/products - success
